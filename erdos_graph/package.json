@@ -1,0 +1,15 @@
+{
+  "name": "erdos-graph",
+  "version": "1.0.0",
+  "description": "Graph interactif des nombres d'Erdős avec backend Node.js et stockage MariaDB.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mariadb": "^3.2.4"
+  }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculateur interactif de nombres d'Erdős</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-bYOV4VpWw2X2VNMerOEx+kt1/3uzMdGII4XESyqCCpt5TR1+t0NenE2no0RvrRZtGJPD7WvyaManIeZDV4C1xA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/graphology@0.26.0/dist/graphology.umd.min.js" defer></script>
+  <script src="https://unpkg.com/sigma@2.4.0/build/sigma.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <header>
+        <h1>Graphe du Kotangente</h1>
+      </header>
+
+      <form id="add-person-form" autocomplete="off">
+        <div>
+          <label for="person-name">Ajouter une personne</label>
+          <input id="person-name" name="person-name" type="text" placeholder="Prénom et nom" required>
+        </div>
+        <button type="submit">
+          <i class="fa-solid fa-user-plus"></i>
+          Ajouter au graphe
+        </button>
+      </form>
+
+      <form id="add-friendship-form" autocomplete="off">
+        <label>Créer un lien d'amitié</label>
+        <div class="controls-group">
+          <input id="friend-a" name="friend-a" type="text" placeholder="Personne A" list="names-list" required>
+          <input id="friend-b" name="friend-b" type="text" placeholder="Personne B" list="names-list" required>
+        </div>
+        <p class="hint">Ajoute un lien entre deux personnes qui se connaissent.</p>
+        <button type="submit">
+          <i class="fa-solid fa-link"></i>
+          Relier ces personnes
+        </button>
+      </form>
+
+      <div id="status-banner" class="status" role="alert">
+        <i class="fa-solid fa-circle-info"></i>
+        <span id="status-text"></span>
+      </div>
+
+      <form id="remove-person-form" autocomplete="off">
+        <label for="remove-person-name">Supprimer une personne</label>
+        <div class="controls-group">
+          <input id="remove-person-name" name="remove-person-name" type="text" placeholder="Nom exact à retirer" list="names-list">
+        </div>
+        <p class="hint">Supprime la personne et les liens associés. Attention, opération irréversible.</p>
+        <button type="submit" class="danger">
+          <i class="fa-solid fa-user-minus"></i>
+          Retirer du graphe
+        </button>
+      </form>
+
+      <section>
+        <h2>Nombres d'Erdos calculés par rapport au Kotangente</h2>
+        <ul id="erdos-list"></ul>
+      </section>
+    </section>
+
+    <section>
+      <div id="sigma-container"></div>
+    </section>
+  </main>
+
+  <datalist id="names-list"></datalist>
+</body>
+</html>

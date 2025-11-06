@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log
+.DS_Store
+*.sqlite
+dist
+.git
+.gitignore
+.env
